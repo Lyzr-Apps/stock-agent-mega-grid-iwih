@@ -1,0 +1,14 @@
+{
+  "agent_name": "Email Delivery Agent",
+  "agent_type": "json",
+  "agent_id": "6992f9fcf3c36383a7038944",
+  "is_manager": false,
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "email_sent": "string",
+    "recipient": "string",
+    "subject": "string",
+    "status_message": "string"
+  }
+}

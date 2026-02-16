@@ -1,0 +1,72 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Scheduler / Run Now Trigger",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "stock_analysis_coordinator",
+        "type": "Agent",
+        "label": "Stock Analysis Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "6992fa0b7de788c806d64d46",
+        "agent_type": "manager",
+        "model": "gpt-4.1",
+        "provider": "OpenAI",
+        "temperature": 0.2,
+        "top_p": 1
+      },
+      {
+        "id": "stock_research_agent",
+        "type": "Agent",
+        "label": "Stock Research Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6992f9e4716ed6bba2acc923",
+        "agent_type": "sub-agent",
+        "model": "sonar-reasoning-pro",
+        "provider": "Perplexity",
+        "temperature": 0.1,
+        "top_p": 1
+      },
+      {
+        "id": "email_delivery_agent",
+        "type": "Agent",
+        "label": "Email Delivery Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6992f9fcf3c36383a7038944",
+        "agent_type": "sub-agent",
+        "model": "gpt-4.1",
+        "provider": "OpenAI",
+        "temperature": 0.2,
+        "top_p": 1,
+        "tools": ["GMAIL_SEND_EMAIL"]
+      },
+      {
+        "id": "scheduler_node",
+        "type": "Conditional",
+        "label": "Scheduled: Every 10 Minutes",
+        "nodeCategory": "conditional",
+        "schedule_id": "6992fa10399dfadeac3773dc",
+        "cron_expression": "*/10 * * * *",
+        "timezone": "UTC"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Analysis Complete",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "stock_analysis_coordinator" },
+      { "source": "scheduler_node", "target": "stock_analysis_coordinator" },
+      { "source": "stock_analysis_coordinator", "target": "stock_research_agent" },
+      { "source": "stock_analysis_coordinator", "target": "email_delivery_agent" },
+      { "source": "stock_research_agent", "target": "stock_analysis_coordinator" },
+      { "source": "email_delivery_agent", "target": "output_node" }
+    ]
+  }
+}

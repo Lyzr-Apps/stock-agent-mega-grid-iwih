@@ -1,0 +1,16 @@
+{
+  "agent_name": "Stock Research Agent",
+  "agent_type": "json",
+  "agent_id": "6992f9e4716ed6bba2acc923",
+  "is_manager": false,
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "current_price": "string",
+    "price_change": "string",
+    "percentage_change": "string",
+    "timestamp": "string",
+    "market_status": "string",
+    "source": "string"
+  }
+}

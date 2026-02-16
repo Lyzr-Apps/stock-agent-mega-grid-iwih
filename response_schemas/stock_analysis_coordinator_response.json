@@ -1,0 +1,28 @@
+{
+  "agent_name": "Stock Analysis Coordinator",
+  "agent_id": "6992fa0b7de788c806d64d46",
+  "description": "Coordinates the stock research and email delivery sub-agents, aggregates the fetched stock data into a structured analysis and routes it to the email agent for delivery.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "current_price": "string",
+    "price_change": "string",
+    "percentage_change": "string",
+    "market_status": "string",
+    "timestamp": "string",
+    "email_sent": "string",
+    "recipient": "string",
+    "status": "string"
+  },
+  "example_response": {
+    "current_price": "Current MSFT stock price",
+    "price_change": "Dollar change",
+    "percentage_change": "Percentage change",
+    "market_status": "Open or Closed",
+    "timestamp": "Data timestamp",
+    "email_sent": "true or false",
+    "recipient": "Recipient email address",
+    "status": "Overall status of the operation"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "agents": {
+    "stock_analysis_coordinator": {
+      "agent_id": "6992fa0b7de788c806d64d46",
+      "type": "manager"
+    },
+    "stock_research_agent": {
+      "agent_id": "6992f9e4716ed6bba2acc923",
+      "type": "sub-agent"
+    },
+    "email_delivery_agent": {
+      "agent_id": "6992f9fcf3c36383a7038944",
+      "type": "sub-agent"
+    }
+  },
+  "schedule": {
+    "schedule_id": "6992fa10399dfadeac3773dc",
+    "agent_id": "6992fa0b7de788c806d64d46",
+    "cron_expression": "*/10 * * * *",
+    "timezone": "UTC",
+    "is_active": true,
+    "next_run_time": "2026-02-16T11:10:00Z"
+  }
+}
